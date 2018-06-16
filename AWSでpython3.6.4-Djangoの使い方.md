@@ -26,14 +26,16 @@ EC2 AmazonLinux
 
 `$ pip3 install awsebcli --upgrade --user`
 
-
 python3.6系をメインに使う場合(なくても大丈夫)
 PATH 変数に実行可能パス ~/Library/Python/3.4/bin を追加します。
 
 使っているShellに以下を追記。
 
+
 export PATH=[LOCAL_PATH]:$PATH
+
 _Ex.export PATH=~/Library/Python/3.4/bin:$PATH_
+
 
 以下で有効化
 `$ source ~/[PROFILE_SCRIPT]`
@@ -43,8 +45,7 @@ _Ex source ~/.profile_
 
 正常にインストールできていれば以下の文言が表示されます。
 
-_EB CLI 3.7.8 (Python *.*.*)_
-
+_EB CLI 3.7.8 (Python *.*.*)_ 
 _Ex. EB CLI 3.7.8 (Python 3.4.1_)
 
 ※Install状況によってはPython 2.7系の表示になってしまいますが
@@ -59,12 +60,16 @@ _Ex. EB CLI 3.7.8 (Python 3.4.1_)
   DjangoでSampleのサイトを作成しておく。
   作成したプロジェクトのカレントディレクトリで以下コマンドを実行
 `$ pip freeze > requirements.txt`
+
 `$ mkdir .ebextensions`
+
 `$ vi .ebextensions/django.config`
 
-_  option_settings:_
-  _aws:elasticbeanstalk:container:python:_
-    _WSGIPath: [projectName]/wsgi.py_
+ option_settings:
+
+ aws:elasticbeanstalk:container:python:
+
+ WSGIPath: [projectName]/wsgi.py
 
   上記を書き込み保存。
   (_Ex.WSGIPath: nsmLogin/wsgi.py_)基本的にはカレントディレクトリネームになると思われます。
